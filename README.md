@@ -49,7 +49,7 @@ mimickit_yt_series_00_intro/
 From the root folder (`mimickit_yt_series_00_intro`), build the Docker image:
 
 ```bash
-docker build . -t godotmimic
+docker build . -t mimickit_image
 ```
 
 ## 4. Run Training
@@ -65,7 +65,7 @@ docker run -it --rm --gpus all --network host --ipc=host \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v "$(pwd)/MimicKit:/workspace/MimicKit" \
     -w /workspace/MimicKit \
-    godotmimic_image \
+    mimickit_image \
     python mimickit/run.py \
         --mode train \
         --num_envs 4096 \
@@ -88,7 +88,7 @@ docker run -it --rm  --gpus all --network host --ipc=host \
     -e DISPLAY="$DISPLAY" \
     -v "$(pwd)/MimicKit:/workspace/MimicKit" \
     -w /workspace/MimicKit \
-    godotmimic_image \
+    mimickit_image \
     python mimickit/run.py \
         --mode test \
         --num_envs 1 \
